@@ -21,8 +21,8 @@ function recommend(){
  const ranked=flavorMatches.map(w=>({w,score:(w.moods.includes(state.mood)?3:0)+(state.flavor!=='all'?5:0)})).sort((a,b)=>b.score-a.score);
  const w=ranked[0].w;
  const moods={calm:'여유로운 저녁',bright:'기분 좋은 날',social:'함께하는 시간',explore:'새로운 발견'};
- const flavors={fruit:'과일 향',sweet:'달콤한 향',smoke:'스모키한 향'};
- $('#recommendation').innerHTML=`<div class="rec"><div><div class="eyebrow">YOUR DRAM TODAY</div><h3>${w.name}</h3><p>${state.flavor==='all'?moods[state.mood]+'에 어울리는 향미를 살펴보세요.':flavors[state.flavor]+'을 선택하셔서 이 위스키를 골랐습니다.'}</p><p>${w.description}</p><span class="muted">${state.flavor==='all'?'분위기를 참고한 서비스 자체 큐레이션입니다.':'선택한 향을 우선하고, 분위기를 참고한 추천입니다.'}</span></div><button class="button primary" data-detail="${w.id}">추천 위스키 자세히 보기</button></div>`;
+ const flavors={fruit:'과일 향',sweet:'달콤한 향',smoke:'스모키한 향',spice:'스파이시한 향'};
+ $('#recommendation').innerHTML=`<div class="rec"><div><div class="eyebrow">YOUR DRAM TODAY</div><h3>${w.name}</h3><p>${state.flavor==='all'?moods[state.mood]+'에 어울리는 향미를 살펴보세요.':flavors[state.flavor]+'을 선택하셔서 이 위스키를 골랐습니다.'}</p><p>${w.description}</p><span class="muted">${state.flavor==='all'?'분위기를 참고한 서비스 자체 큐레이션입니다.':'선택한 향을 우선하고, 분위기를 참고한 추천입니다.'}</span></div><button class="button primary" data-detail="${w.id}">추천 위스키 자세히 보기</button></div>${ranked.length>1?`<div class="alternatives"><span class="muted">함께 비교해보세요</span>${ranked.slice(1,4).map(({w})=>`<button class="chip" data-detail="${w.id}">${w.name}</button>`).join('')}</div>`:''}`;
 }
 function selectGroup(container, key, attribute){ $(container).addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;state[key]=button.dataset[attribute]; $(container).querySelectorAll('button').forEach(b=>{const active=b===button;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});if(key==='filter')renderCards();}); }
 selectGroup('#moods','mood','value');selectGroup('#flavors','flavor','value');selectGroup('.filters','filter','filter');
